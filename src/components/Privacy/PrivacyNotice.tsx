@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
-import { privacyNoticeBlocks, type PrivacyBlock } from '@/content/privacy/notice'
+import type { PrivacyBlock } from '@/content/privacy/notice'
 
 const linkClassName =
   'text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent'
 
 function linkify(text: string): ReactNode[] {
-  const pattern = /([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\+506 8517 4990)/g
+  const pattern =
+    /(https:\/\/stdm-la\.com\/privacidad|https:\/\/stdm-la\.com\/privacy|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|\+506 8517 4990)/g
   const nodes: ReactNode[] = []
   let lastIndex = 0
   let match: RegExpExecArray | null
@@ -14,7 +15,16 @@ function linkify(text: string): ReactNode[] {
   while ((match = pattern.exec(text)) !== null) {
     if (match.index > lastIndex) nodes.push(text.slice(lastIndex, match.index))
     const token = match[0]
-    if (token.includes('@')) {
+    if (token.startsWith('https://stdm-la.com/')) {
+      nodes.push(
+        <a
+          key={key}
+          href={token.endsWith('/privacidad') ? '/privacidad' : '/privacy'}
+          className={linkClassName}>
+          {token}
+        </a>,
+      )
+    } else if (token.includes('@')) {
       nodes.push(
         <a key={key} href={`mailto:${token}`} className={linkClassName}>
           {token}
@@ -71,6 +81,10 @@ function NoticeBlock({ block }: { block: PrivacyBlock }) {
     )
   }
 
+  if (block.type === 'hr') {
+    return <hr className="border-border my-8" />
+  }
+
   if (block.type === 'p') {
     return (
       <p className="mt-4 leading-relaxed">
@@ -82,15 +96,17 @@ function NoticeBlock({ block }: { block: PrivacyBlock }) {
   return <h2 className="text-neutral mt-10 text-xl tracking-tight md:text-2xl">{block.text}</h2>
 }
 
-const PrivacyNotice = () => {
-  const [title, version, ...body] = privacyNoticeBlocks
+const PrivacyNotice = ({ blocks, lang }: { blocks: PrivacyBlock[]; lang: 'es' | 'en' }) => {
+  const [title, version, ...rest] = blocks
+  const crossLink = rest[0]?.type === 'p' ? rest[0] : null
+  const body = crossLink ? rest.slice(1) : rest
 
   if (!title || title.type !== 'h1' || !version || version.type !== 'p') {
     throw new Error('Privacy notice is missing its title or version line.')
   }
 
   return (
-    <main lang="es">
+    <main lang={lang}>
       <section className="bg-primary bg-small-glow bg-small-glow-position md:bg-large-glow-position lg:bg-large-glow bg-no-repeat">
         <div className="mx-auto max-w-[1200px] px-4 py-12 md:py-16">
           <h1 className="text-neutral max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">
@@ -99,6 +115,11 @@ const PrivacyNotice = () => {
           <p className="text-neutral mt-4 max-w-3xl text-base md:text-lg">
             <InlineText text={version.text} />
           </p>
+          {crossLink && (
+            <p className="text-primary-content mt-4 max-w-3xl text-base">
+              <InlineText text={crossLink.text} />
+            </p>
+          )}
         </div>
       </section>
 

@@ -1,19 +1,29 @@
 /**
  * Public privacy notice for stdm-la.com (Costa Rica Ley 8968), version 1.0.
  *
- * The body below is the lawyer's text, verbatim. Do not paraphrase it.
- * Both "[fecha de publicación]" placeholders are filled from
- * PRIVACY_NOTICE_PUBLISHED_ON. That constant is the only publication date:
- * change it at release and both the "vigente desde" line and the version
- * history update together.
+ * The body below is the lawyer's Spanish text, verbatim. Do not paraphrase it.
+ * Each notice has two date placeholders. They are filled from
+ * PRIVACY_NOTICE_PUBLISHED_ON for that language. Change both strings together
+ * at release: the Spanish "vigente desde" line and version history, and the
+ * English "effective from" line and version history.
  */
-export const PRIVACY_NOTICE_PUBLISHED_ON = '8 de diciembre de 2026'
+export const PRIVACY_NOTICE_PUBLISHED_ON = {
+  es: '8 de diciembre de 2026',
+  en: 'December 8, 2026',
+} as const
 
-const PUBLICATION_DATE_PLACEHOLDER = '[fecha de publicación]'
+export const PUBLICATION_DATE_PLACEHOLDER = {
+  es: '[fecha de publicación]',
+  en: '[publication date]',
+} as const
+
+export type PrivacyNoticeLanguage = keyof typeof PRIVACY_NOTICE_PUBLISHED_ON
 
 const PRIVACY_NOTICE_SOURCE = `# AVISO DE PRIVACIDAD DE stdm-la.com
 
 **Versión 1.0 – vigente desde [fecha de publicación]**
+
+**English version:** https://stdm-la.com/privacy
 
 ## 1. Quién es el responsable de tus datos
 
@@ -113,14 +123,19 @@ Podemos actualizar este aviso. Publicaremos la versión nueva en esta página, c
 - **Teléfono y WhatsApp:** +506 8517 4990
 - **Domicilio:** San José, Costa Rica
 `
-function resolvePrivacyNoticeMarkdown(source: string): string {
-  const occurrences = source.split(PUBLICATION_DATE_PLACEHOLDER).length - 1
+export function resolvePrivacyNoticeMarkdown(
+  source: string,
+  language: PrivacyNoticeLanguage,
+): string {
+  const placeholder = PUBLICATION_DATE_PLACEHOLDER[language]
+  const publishedOn = PRIVACY_NOTICE_PUBLISHED_ON[language]
+  const occurrences = source.split(placeholder).length - 1
   if (occurrences !== 2) {
     throw new Error(
-      `Privacy notice expected 2 publication-date placeholders, found ${occurrences}.`,
+      `Privacy notice (${language}) expected 2 publication-date placeholders, found ${occurrences}.`,
     )
   }
-  return source.split(PUBLICATION_DATE_PLACEHOLDER).join(PRIVACY_NOTICE_PUBLISHED_ON)
+  return source.split(placeholder).join(publishedOn)
 }
 
 export type PrivacyBlock =
@@ -128,6 +143,7 @@ export type PrivacyBlock =
   | { type: 'h2'; text: string }
   | { type: 'p'; text: string }
   | { type: 'ul'; items: string[] }
+  | { type: 'hr' }
 
 /** Headings, paragraphs and lists, in the notice's own order. */
 export function parsePrivacyNotice(markdown: string): PrivacyBlock[] {
@@ -151,6 +167,11 @@ export function parsePrivacyNotice(markdown: string): PrivacyBlock[] {
       index += 1
       continue
     }
+    if (line === '---') {
+      blocks.push({ type: 'hr' })
+      index += 1
+      continue
+    }
     if (line.startsWith('- ')) {
       const items: string[] = []
       while (index < lines.length && lines[index].startsWith('- ')) {
@@ -169,7 +190,11 @@ export function parsePrivacyNotice(markdown: string): PrivacyBlock[] {
 
 function assertBlocksMatchSource(source: string, blocks: PrivacyBlock[]) {
   const fromBlocks = blocks
-    .map((block) => (block.type === 'ul' ? block.items.join('\n') : block.text))
+    .map((block) => {
+      if (block.type === 'ul') return block.items.join('\n')
+      if (block.type === 'hr') return '---'
+      return block.text
+    })
     .join('\n')
   const fromSource = source
     .split('\n')
@@ -182,26 +207,36 @@ function assertBlocksMatchSource(source: string, blocks: PrivacyBlock[]) {
   }
 }
 
-const privacyNoticeMarkdown = resolvePrivacyNoticeMarkdown(PRIVACY_NOTICE_SOURCE)
+/** Parse a notice whose source contains exactly two publication-date placeholders. */
+export function buildPrivacyNoticeBlocks(
+  source: string,
+  language: PrivacyNoticeLanguage,
+): PrivacyBlock[] {
+  const markdown = resolvePrivacyNoticeMarkdown(source, language)
+  const blocks = parsePrivacyNotice(markdown)
+  assertBlocksMatchSource(markdown, blocks)
 
-export const privacyNoticeBlocks = parsePrivacyNotice(privacyNoticeMarkdown)
+  const placeholder = PUBLICATION_DATE_PLACEHOLDER[language]
+  if (markdown.includes(placeholder)) {
+    throw new Error(`Privacy notice (${language}) still contains a publication-date placeholder.`)
+  }
 
-assertBlocksMatchSource(privacyNoticeMarkdown, privacyNoticeBlocks)
+  const publishedOn = PRIVACY_NOTICE_PUBLISHED_ON[language]
+  const publishedOnCount = markdown.split(publishedOn).length - 1
+  if (publishedOnCount !== 2) {
+    throw new Error(
+      `Privacy notice (${language}) expected the publication date twice, found ${publishedOnCount}.`,
+    )
+  }
 
-if (privacyNoticeMarkdown.includes(PUBLICATION_DATE_PLACEHOLDER)) {
-  throw new Error('Privacy notice still contains a publication-date placeholder.')
+  const sectionCount = blocks.filter((block) => block.type === 'h2').length
+  if (sectionCount !== 10 || blocks[0]?.type !== 'h1' || blocks[1]?.type !== 'p') {
+    throw new Error(
+      'Privacy notice structure does not match version 1.0 (title, version line, 10 sections).',
+    )
+  }
+
+  return blocks
 }
 
-const publishedOnCount = privacyNoticeMarkdown.split(PRIVACY_NOTICE_PUBLISHED_ON).length - 1
-if (publishedOnCount !== 2) {
-  throw new Error(`Privacy notice expected the publication date twice, found ${publishedOnCount}.`)
-}
-
-const sectionCount = privacyNoticeBlocks.filter((block) => block.type === 'h2').length
-if (
-  sectionCount !== 10 ||
-  privacyNoticeBlocks[0]?.type !== 'h1' ||
-  privacyNoticeBlocks[1]?.type !== 'p'
-) {
-  throw new Error('Privacy notice structure does not match the published version 1.0.')
-}
+export const privacyNoticeBlocks = buildPrivacyNoticeBlocks(PRIVACY_NOTICE_SOURCE, 'es')
