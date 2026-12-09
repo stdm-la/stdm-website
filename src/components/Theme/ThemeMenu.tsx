@@ -25,18 +25,13 @@ const ThemeMenu = () => {
   }
 
   return (
-    <div className="fixed right-6 bottom-4 z-50 md:right-11 md:bottom-11">
-      <button
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-        className="bg-secondary border-border text-primary-content hover:shadow-brand-glow flex items-center justify-center rounded-full border p-3 transition-all duration-200 md:p-4">
-        {theme === 'dark' ? (
-          <SunIcon className="h-5 w-5 md:h-6 md:w-6" />
-        ) : (
-          <MoonIcon className="h-5 w-5 md:h-6 md:w-6" />
-        )}
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+      className="bg-secondary border-border text-primary-content hover:shadow-brand-glow pointer-events-auto flex size-11 items-center justify-center rounded-full border shadow-lg transition-all duration-200">
+      {theme === 'dark' ? <SunIcon className="size-5" /> : <MoonIcon className="size-5" />}
+    </button>
   )
 }
 
