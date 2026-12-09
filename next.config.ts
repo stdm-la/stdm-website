@@ -5,7 +5,6 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      { source: '/privacy', destination: '/privacidad', permanent: true },
       { source: '/advertising', destination: '/', permanent: true },
       { source: '/solutions/outdoor-advertising-costa-rica', destination: '/', permanent: true },
       {

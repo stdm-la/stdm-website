@@ -40,8 +40,6 @@
     "letsTalk": "Let's Talk",
     "wedLoveToHelp": "We'd love to help",
     "contactInformation": "Contact Information",
-    "privacyNotice": "STDM (SIS TECHNOLOGIES DIGITAL MARKETING SOCIEDAD DE RESPONSABILIDAD LIMITADA) will use the data you provide in this form to answer your inquiry and follow up on your request. We do not sell your data. You can access, correct or delete your data, or withdraw your consent, by writing to contact@stdm-la.com. See our Privacy Notice:",
-    "privacyLink": "https://stdm-la.com/privacidad",
     "form": {
       "fullName": "Full name",
       "fullNamePlaceholder": "Your name here",
@@ -415,7 +413,7 @@
     "privacy": {
       "metadata": {
         "title": "Privacy Notice | STDM",
-        "description": "Privacy notice for stdm-la.com (version 1.0). The notice is published in Spanish and covers how STDM handles personal data under Costa Rica's Law 8968."
+        "description": "Privacy notice for stdm-la.com (version 1.0) on how STDM handles personal data under Costa Rica's Law 8968."
       }
     }
   }
