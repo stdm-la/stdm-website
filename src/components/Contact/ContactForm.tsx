@@ -82,7 +82,7 @@ const ContactForm = () => {
       />
       {/* HubSpot draws the form in a cross-origin iframe with navy labels.
           A light surface behind that iframe is the contrast we can control. */}
-      <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 md:p-5">
+      <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] px-1 py-2 md:p-5">
         <div
           key={`${language}-${formConfig.formId}`}
           className="hs-form-frame w-full"
