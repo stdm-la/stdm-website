@@ -34,7 +34,7 @@ Means of contact and for receiving communications about your personal data: **em
 
 **c) Technical data and website cookies.**
 
-- **Cookie notice.** The website shows a cookie notice with a single button, “Entendido”, which closes it.
+- **Cookie notice.** The website shows a cookie notice with a single button, “Got it”, which closes it.
 - **The website's own cookies and storage:**
 - **cookie_consent:** remembers that you already closed the cookie notice. It lasts 1 year.
 - **language:** saves your language choice if you choose to view the website in English. It lasts 1 year.
