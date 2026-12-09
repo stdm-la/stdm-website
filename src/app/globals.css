@@ -117,6 +117,7 @@ body {
   font-family: var(--font-body);
   font-optical-sizing: auto;
   font-style: normal;
+  padding-bottom: var(--cookie-banner-offset, 0px);
 
   @apply bg-primary text-primary-content;
 }
