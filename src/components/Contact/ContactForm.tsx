@@ -62,7 +62,7 @@ const ContactForm = () => {
   }, [])
 
   return (
-    <>
+    <div className="min-w-0">
       {(interest || source) && (
         <div className="border-border bg-primary mb-4 rounded-xl border px-4 py-3 text-sm">
           <p className="text-primary-content">
@@ -87,7 +87,7 @@ const ContactForm = () => {
         data-form-id={formConfig.formId}
         data-portal-id={formConfig.portalId}
       />
-    </>
+    </div>
   )
 }
 
