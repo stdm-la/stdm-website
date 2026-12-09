@@ -80,13 +80,17 @@ const ContactForm = () => {
         src={`https://js.hsforms.net/forms/embed/${formConfig.portalId}.js`}
         strategy="afterInteractive"
       />
-      <div
-        key={`${language}-${formConfig.formId}`}
-        className="hs-form-frame w-full"
-        data-region={formConfig.region}
-        data-form-id={formConfig.formId}
-        data-portal-id={formConfig.portalId}
-      />
+      {/* HubSpot draws the form in a cross-origin iframe with navy labels.
+          A light surface behind that iframe is the contrast we can control. */}
+      <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 md:p-5">
+        <div
+          key={`${language}-${formConfig.formId}`}
+          className="hs-form-frame w-full"
+          data-region={formConfig.region}
+          data-form-id={formConfig.formId}
+          data-portal-id={formConfig.portalId}
+        />
+      </div>
     </div>
   )
 }

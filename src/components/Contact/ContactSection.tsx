@@ -59,11 +59,11 @@ const ContactSection = () => {
             </span>
             {t('leads.whatsappCta')}
           </a>
-          <p className="text-primary-content border-border mt-6 border-t pt-4 text-sm leading-relaxed">
+          <p className="text-neutral font-light">
             {privacyBefore}
             <Link
               href={privacyNoticePath(language)}
-              className="text-accent font-medium underline underline-offset-2 hover:opacity-80">
+              className="hover:text-accent underline underline-offset-2 transition-colors duration-300">
               {privacyLinkLabel}
             </Link>
             {privacyAfter}
