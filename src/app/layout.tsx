@@ -3,10 +3,8 @@ import './globals.css'
 
 import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
-import WhatsAppButton from '@/components/Leads/WhatsAppButton'
 import JsonLd from '@/components/SEO/JsonLd'
-import ThemeMenu from '@/components/Theme/ThemeMenu'
-import ScrollButtons from '@/components/UI/ScrollButtons'
+import FloatingControls from '@/components/UI/FloatingControls'
 import CookieNotice from '@/components/Cookies/CookieNotice'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 import { getRootMetadata, getServerLanguage, hasAcceptedCookieNotice } from '@/lib/getPageMetadata'
@@ -55,9 +53,7 @@ export default async function RootLayout({
             <Navbar />
           </header>
           {children}
-          <ThemeMenu />
-          <ScrollButtons />
-          <WhatsAppButton />
+          <FloatingControls />
           <CookieNotice initialAccepted={cookieNoticeAccepted} />
           <Footer />
         </LanguageProvider>

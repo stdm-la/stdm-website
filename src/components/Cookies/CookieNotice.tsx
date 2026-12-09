@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { privacyNoticePath } from '@/content/privacy/paths'
 import { useLanguage } from '@/contexts/LanguageContext'
@@ -11,11 +11,40 @@ const CookieNotice = ({ initialAccepted = false }: { initialAccepted?: boolean }
   const { t } = useTranslation()
   const { language } = useLanguage()
   const [accepted, setAccepted] = useState(initialAccepted)
+  const bannerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (accepted || !hasStoredCookieConsent()) return
     persistCookieConsent()
     setAccepted(true)
+  }, [accepted])
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (accepted) {
+      root.style.setProperty('--cookie-banner-offset', '0px')
+      return
+    }
+
+    const banner = bannerRef.current
+    if (!banner) return
+
+    const updateOffset = () => {
+      root.style.setProperty(
+        '--cookie-banner-offset',
+        `${Math.ceil(banner.getBoundingClientRect().height)}px`,
+      )
+    }
+
+    updateOffset()
+    const observer = new ResizeObserver(updateOffset)
+    observer.observe(banner)
+    window.addEventListener('resize', updateOffset)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', updateOffset)
+      root.style.setProperty('--cookie-banner-offset', '0px')
+    }
   }, [accepted])
 
   if (accepted) return null
@@ -26,7 +55,9 @@ const CookieNotice = ({ initialAccepted = false }: { initialAccepted?: boolean }
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[1100] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-4">
+    <div
+      ref={bannerRef}
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[1100] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:p-4">
       <section
         role="region"
         aria-labelledby="cookie-notice-title"
