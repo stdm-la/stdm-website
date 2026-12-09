@@ -1,11 +1,15 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { privacyNoticePath } from '@/content/privacy/paths'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { useTranslation } from '@/hooks/useTranslation'
 import { hasStoredCookieConsent, persistCookieConsent } from '@/lib/cookieConsent'
 
 const CookieNotice = ({ initialAccepted = false }: { initialAccepted?: boolean }) => {
   const { t } = useTranslation()
+  const { language } = useLanguage()
   const [accepted, setAccepted] = useState(initialAccepted)
 
   useEffect(() => {
@@ -46,7 +50,15 @@ const CookieNotice = ({ initialAccepted = false }: { initialAccepted?: boolean }
             </svg>
           </button>
         </div>
-        <p className="text-primary-content mt-1 text-sm leading-relaxed">{t('cookies.description')}</p>
+        <p className="text-primary-content mt-1 text-sm leading-relaxed">
+          {t('cookies.description')} {t('cookies.privacyLead')}{' '}
+          <Link
+            href={privacyNoticePath(language)}
+            className="text-accent font-medium underline underline-offset-2 hover:opacity-80">
+            {t('cookies.privacyLink')}
+          </Link>
+          .
+        </p>
         <button
           type="button"
           onClick={acknowledge}

@@ -1,12 +1,28 @@
 'use client'
 
+import Link from 'next/link'
 import { MsgIcon, PhoneIcon } from '@/utils/icons'
+import {
+  CONTACT_PRIVACY_NOTICE_EN,
+  CONTACT_PRIVACY_NOTICE_ES,
+  CONTACT_PRIVACY_NOTICE_LINK_EN,
+  CONTACT_PRIVACY_NOTICE_LINK_ES,
+} from '@/content/privacy/contact-notice'
+import { privacyNoticePath } from '@/content/privacy/paths'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { buildWhatsAppUrl } from '@/lib/leads'
 import { useTranslation } from '@/hooks/useTranslation'
 import ContactForm from './ContactForm'
 
 const ContactSection = () => {
   const { t } = useTranslation()
+  const { language } = useLanguage()
+  const privacyNotice = language === 'en' ? CONTACT_PRIVACY_NOTICE_EN : CONTACT_PRIVACY_NOTICE_ES
+  const privacyLinkLabel =
+    language === 'en' ? CONTACT_PRIVACY_NOTICE_LINK_EN : CONTACT_PRIVACY_NOTICE_LINK_ES
+  const privacyLinkAt = privacyNotice.indexOf(privacyLinkLabel)
+  const privacyBefore = privacyNotice.slice(0, privacyLinkAt)
+  const privacyAfter = privacyNotice.slice(privacyLinkAt + privacyLinkLabel.length)
 
   return (
     <section
@@ -43,6 +59,15 @@ const ContactSection = () => {
             </span>
             {t('leads.whatsappCta')}
           </a>
+          <p className="text-primary-content border-border mt-6 border-t pt-4 text-sm leading-relaxed">
+            {privacyBefore}
+            <Link
+              href={privacyNoticePath(language)}
+              className="text-accent font-medium underline underline-offset-2 hover:opacity-80">
+              {privacyLinkLabel}
+            </Link>
+            {privacyAfter}
+          </p>
         </div>
       </div>
 

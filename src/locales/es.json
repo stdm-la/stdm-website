@@ -66,11 +66,14 @@
     "languages": "Idiomas",
     "copyright": "Derechos de autor",
     "tagline": "TI, Marketing Digital y Soporte Técnico",
-    "allRightsReserved": "Todos los derechos reservados. STDM es una marca comercial de SIS Technologies Digital Marketing S.R.L."
+    "allRightsReserved": "Todos los derechos reservados. STDM es una marca comercial de SIS Technologies Digital Marketing S.R.L.",
+    "privacyNotice": "Aviso de privacidad"
   },
   "cookies": {
     "title": "Aviso de cookies",
     "description": "Este sitio puede usar cookies para recordar tu idioma y para el funcionamiento básico de la página.",
+    "privacyLead": "Consulta el",
+    "privacyLink": "Aviso de privacidad",
     "accept": "Entendido",
     "dismiss": "Cerrar aviso"
   },
@@ -406,6 +409,12 @@
       },
       "headline": "Solicita una consulta",
       "subheadline": "Cuéntanos sobre tu proyecto. Te ayudamos a diseñar la solución adecuada."
+    },
+    "privacy": {
+      "metadata": {
+        "title": "Aviso de privacidad | STDM",
+        "description": "Aviso de privacidad de stdm-la.com (versión 1.0) sobre el tratamiento de datos personales por STDM, conforme a la Ley 8968 de Costa Rica."
+      }
     }
   }
 }
