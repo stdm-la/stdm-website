@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useTranslation } from '@/hooks/useTranslation'
 import Script from 'next/script'
@@ -62,7 +63,7 @@ const ContactForm = () => {
   }, [])
 
   return (
-    <>
+    <div className="min-w-0">
       {(interest || source) && (
         <div className="border-border bg-primary mb-4 rounded-xl border px-4 py-3 text-sm">
           <p className="text-primary-content">
@@ -80,6 +81,15 @@ const ContactForm = () => {
         src={`https://js.hsforms.net/forms/embed/${formConfig.portalId}.js`}
         strategy="afterInteractive"
       />
+      <p className="border-border bg-primary text-primary-content mb-4 rounded-xl border px-4 py-3 text-sm leading-relaxed">
+        {t('contact.privacyNotice')}{' '}
+        <Link
+          href="/privacidad"
+          className="text-accent font-medium underline underline-offset-2 hover:opacity-80"
+        >
+          {t('contact.privacyLink')}
+        </Link>
+      </p>
       <div
         key={`${language}-${formConfig.formId}`}
         className="hs-form-frame w-full"
@@ -87,7 +97,7 @@ const ContactForm = () => {
         data-form-id={formConfig.formId}
         data-portal-id={formConfig.portalId}
       />
-    </>
+    </div>
   )
 }
 

@@ -64,9 +64,16 @@ const Footer = () => {
       </div>
 
       <div className="relative z-20 flex flex-col gap-4 border-t border-white/10 pt-8">
-        <p className="text-tertiary-content text-xs">
-          © {new Date().getFullYear()} — {t('footer.copyright')}
-        </p>
+        <div className="flex max-w-xl flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+          <p className="text-tertiary-content text-xs">
+            © {new Date().getFullYear()} — {t('footer.copyright')}
+          </p>
+          <Link
+            href="/privacidad"
+            className="text-tertiary-content hover:text-neutral w-fit text-xs underline-offset-2 transition-colors duration-300 hover:underline">
+            {t('footer.privacyNotice')}
+          </Link>
+        </div>
         <p className="text-tertiary-content text-xs">{t('footer.allRightsReserved')}</p>
       </div>
 

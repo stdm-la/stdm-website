@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useTranslation } from '@/hooks/useTranslation'
 import { hasStoredCookieConsent, persistCookieConsent } from '@/lib/cookieConsent'
 
@@ -46,7 +47,15 @@ const CookieNotice = ({ initialAccepted = false }: { initialAccepted?: boolean }
             </svg>
           </button>
         </div>
-        <p className="text-primary-content mt-1 text-sm leading-relaxed">{t('cookies.description')}</p>
+        <p className="text-primary-content mt-1 text-sm leading-relaxed">
+          {t('cookies.description')} {t('cookies.privacyLead')}{' '}
+          <Link
+            href="/privacidad"
+            className="text-accent font-medium underline underline-offset-2 hover:opacity-80">
+            {t('cookies.privacyLink')}
+          </Link>
+          .
+        </p>
         <button
           type="button"
           onClick={acknowledge}
