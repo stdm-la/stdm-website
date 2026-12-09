@@ -91,7 +91,7 @@ const PrivacyNotice = () => {
 
   return (
     <main lang="es">
-      <section className="bg-primary bg-small-glow bg-small-glow-position md:bg-large-glow-position lg:bg-large-glow min-h-[calc(40dvh-4rem)] bg-no-repeat">
+      <section className="bg-primary bg-small-glow bg-small-glow-position md:bg-large-glow-position lg:bg-large-glow bg-no-repeat">
         <div className="mx-auto max-w-[1200px] px-4 py-12 md:py-16">
           <h1 className="text-neutral max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">
             {title.text}
