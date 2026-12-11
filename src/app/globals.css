@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 
+@custom-variant theme-light (&:where([data-theme='light'], [data-theme='light'] *));
+
 [data-theme='dark'] {
+  color-scheme: dark;
   --p: #0a0e17;
   --pc: #e2e8f0;
   --s: #111827;
@@ -18,6 +21,7 @@
 }
 
 [data-theme='light'] {
+  color-scheme: light;
   --p: #ffffff;
   --pc: #0a0e17;
   --s: #f1f5f9;
