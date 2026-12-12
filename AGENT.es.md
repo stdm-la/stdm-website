@@ -1,0 +1,49 @@
+# Guía para agentes — stdm-website
+
+Sitio público de marketing de STDM (`stdm-la/stdm-website`). Next.js 15 (App Router), React 19, TypeScript (`strict`) y Tailwind CSS 4. El lockfile es `pnpm-lock.yaml`; instala y ejecuta los scripts con pnpm.
+
+El texto en inglés de [`AGENT.md`](AGENT.md) es la fuente de verdad. Este archivo es su espejo en español.
+
+## Ramas
+
+Lee [`.cursor/skills/stdm-branching-strategy/SKILL.md`](.cursor/skills/stdm-branching-strategy/SKILL.md) antes de crear una rama, abrir o revisar un pull request, nombrar una rama o un commit, planear un release o un hotfix, o empezar a trabajar en este repositorio.
+
+El estándar aprobado de STDM (v1, 12 de diciembre de 2026) es desarrollo basado en tronco con ramas de vida corta sobre `main`. **`stdm-website` está en una transición por fases y es la excepción temporal:** el trabajo de features apunta a `develop` (staging) hasta que CI, los entornos de preview y la deriva entre ramas estén resueltos. La documentación interna — incluido este archivo y `.cursor/skills/` — permanece solo en `develop` y no se promueve a `main`.
+
+Mientras dure esa excepción:
+
+- Crea la rama desde el `develop` más reciente y abre los pull requests contra `develop`.
+- Promueve `develop` → `main` con un pull request de merge commit solo después de la aprobación de Óscar Alemán.
+- Los hotfixes salen de `main`. Cuando uno se fusiona, haz back-merge de `main` → `develop`.
+- Las personas aprueban y fusionan. No fusiones, no hagas push directo a `develop` o `main`, no hagas force-push de una rama compartida y no despliegues a producción sin la aprobación explícita del responsable.
+
+## Documentación
+
+El inglés es la fuente de verdad. Cuando agregues o cambies documentación, añade un espejo en español como `<nombre>.es.md` junto al original.
+
+El sitio es bilingüe. El español es el idioma por defecto, salvo que la persona haya elegido inglés (`src/lib/translations.ts`). Mantén estos pares sincronizados cuando cambie el copy:
+
+- `src/locales/en.json` con `src/locales/es.json`, y las capas sprint-4 `en-sprint4.json` / `es-sprint4.json` (se fusionan en `src/lib/translations.ts`)
+- `content/en/` con `content/es/` (proyectos y testimonios)
+- El copy de privacidad en `src/content/privacy/` (`/privacy` en inglés, `/privacidad` en español)
+
+## Mapa del repositorio
+
+- `src/app/` — páginas del App Router: inicio, about, contact, digital, equipment, industries, projects, solutions, technology, privacy y privacidad. `next.config.ts` limita las páginas a JS/TS, así que el markdown del repositorio no entra al bundle de producción.
+- `src/components/` — UI, incluidos navbar, footer, cookies y controles flotantes.
+- `content/` — JSON de proyectos y testimonios. `public/` — estáticos. `@/*` apunta a `src/*`.
+- AWS Amplify hospeda el sitio. La configuración de correo del formulario de contacto está en `AWS_SETUP.md` (`NEXT_PUBLIC_SITE_URL` en local; variables de SES en Amplify). No subas secretos, archivos `.env` ni credenciales reales.
+- La guía de implementación web está en `.agents/skills/modern-web-guidance/` (revisión en `skills-lock.json`).
+
+## Verificación
+
+`package.json` define `dev`, `build`, `start` y `lint`. No hay script `test` ni script `typecheck`. Comprueba tipos con `tsc --noEmit` (`noEmit` ya está en `tsconfig.json`).
+
+```bash
+pnpm install
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+```
+
+Informa los comandos exactos y sus resultados en el pull request, indica que no hay suite de tests, y detente en listo para revisión. No incluyas refactors ajenos al cambio.
