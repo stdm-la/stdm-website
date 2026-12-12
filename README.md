@@ -19,6 +19,7 @@ A modern agency portfolio website built with Next.js 15, React 19, and Tailwind 
 ### Installation
 
 1. Clone the repository:
+
    ```bash
    git clone <repository-url>
    cd stdm-website
@@ -79,3 +80,11 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 - `src/`: Contains the source code (pages, components, styles).
 - `content/`: Contains content files (projects, testimonials).
 - `public/`: Static assets.
+
+## Agent skills
+
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) is installed for coding agents at `.agents/skills/modern-web-guidance/`. `skills-lock.json` records the installed revision. Refresh it from the repository root:
+
+```bash
+npx modern-web-guidance@latest install -y --telemetry=false
+```

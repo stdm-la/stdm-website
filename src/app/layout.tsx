@@ -23,6 +23,9 @@ const openSans = Open_Sans({
   variable: '--font-open-sans',
 })
 
+// Runs before paint so a saved light theme does not flash the default dark canvas.
+const themeInitScript = `(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')return;document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);}catch(e){}})();`
+
 export async function generateMetadata(): Promise<Metadata> {
   return getRootMetadata()
 }
@@ -39,9 +42,14 @@ export default async function RootLayout({
 
   return (
     <html lang={lang} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="dark" suppressHydrationWarning />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         className={`${montserrat.variable} ${openSans.variable} font-body antialiased`}
-        suppressHydrationWarning>
+        suppressHydrationWarning
+      >
         <JsonLd
           data={[
             { '@context': 'https://schema.org', ...buildOrganizationSchema() },
