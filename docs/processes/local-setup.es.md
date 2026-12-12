@@ -12,7 +12,7 @@ Instale y ejecute el sitio de STDM en una estación de trabajo. Los comandos son
 - pnpm
 - Node.js
 
-La versión de Node.js y la versión de pnpm son TBD: to be confirmed by STDM. `package.json` no tiene campo `engines` ni `packageManager`. El repositorio no tiene `.nvmrc` ni `.node-version`.
+La versión de Node.js y la versión de pnpm son TBD: to be confirmed by STDM. `package.json` en `develop` en `404491a` no tiene campo `engines` ni `packageManager`. El repositorio no tiene `.nvmrc` ni `.node-version`. `.agents/skills/modern-web-guidance/SKILL.md` y `skills-lock.json` no registran una versión de Node.js. Los scripts del sitio no cambiaron: `pnpm dev`, `pnpm build`, `pnpm start` y `pnpm lint`.
 
 ## Clonar e instalar
 
@@ -30,7 +30,7 @@ El repositorio no incluye un archivo de entorno. Para sustituir los valores de a
 
 | Variable | Dónde se lee | Si no está definida |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `src/lib/getPageMetadata.ts`, `src/lib/schema.ts`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/equipment/[category]/page.tsx`, `src/app/solutions/[slug]/page.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` | La mayoría de esos archivos usa `https://stdm-la.com` como respaldo. `src/app/robots.ts` y `src/app/sitemap.ts` leen la variable sin respaldo en el código. |
+| `NEXT_PUBLIC_SITE_URL` | `src/lib/getPageMetadata.ts`, `src/lib/schema.ts`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/equipment/[category]/page.tsx`, `src/app/solutions/[slug]/page.tsx`, `src/app/privacy/page.tsx`, `src/app/privacidad/page.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` | La mayoría de esos archivos usa `https://stdm-la.com` como respaldo. `src/app/robots.ts` y `src/app/sitemap.ts` leen la variable sin respaldo en el código. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `src/lib/leads.ts` | Usa el número escrito en ese archivo. |
 
 Ejemplo de `.env.local` para un servidor de desarrollo local en el puerto predeterminado de Next.js:
@@ -67,6 +67,16 @@ pnpm lint
 ```
 
 Ese script es `next lint`, con `.eslintrc.json` (`next/core-web-vitals` y `next/typescript`).
+
+## Skill para agentes
+
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) está instalado para agentes de código en `.agents/skills/modern-web-guidance/`. `skills-lock.json` registra el origen `GoogleChrome/modern-web-guidance`, commit `583b65a74d801452949eee62242c1e432b804b1e`. Actualícelo desde la raíz del repositorio:
+
+```bash
+npx modern-web-guidance@latest install -y --telemetry=false
+```
+
+Ese comando no es un script de `package.json`. Ejecutar el sitio usa los scripts de pnpm de arriba.
 
 ## Pruebas y formato
 

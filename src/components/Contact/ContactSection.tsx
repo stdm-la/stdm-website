@@ -1,17 +1,33 @@
 'use client'
 
+import Link from 'next/link'
 import { MsgIcon, PhoneIcon } from '@/utils/icons'
+import {
+  CONTACT_PRIVACY_NOTICE_EN,
+  CONTACT_PRIVACY_NOTICE_ES,
+  CONTACT_PRIVACY_NOTICE_LINK_EN,
+  CONTACT_PRIVACY_NOTICE_LINK_ES,
+} from '@/content/privacy/contact-notice'
+import { privacyNoticePath } from '@/content/privacy/paths'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { buildWhatsAppUrl } from '@/lib/leads'
 import { useTranslation } from '@/hooks/useTranslation'
 import ContactForm from './ContactForm'
 
 const ContactSection = () => {
   const { t } = useTranslation()
+  const { language } = useLanguage()
+  const privacyNotice = language === 'en' ? CONTACT_PRIVACY_NOTICE_EN : CONTACT_PRIVACY_NOTICE_ES
+  const privacyLinkLabel =
+    language === 'en' ? CONTACT_PRIVACY_NOTICE_LINK_EN : CONTACT_PRIVACY_NOTICE_LINK_ES
+  const privacyLinkAt = privacyNotice.indexOf(privacyLinkLabel)
+  const privacyBefore = privacyNotice.slice(0, privacyLinkAt)
+  const privacyAfter = privacyNotice.slice(privacyLinkAt + privacyLinkLabel.length)
 
   return (
     <section
       id="contact"
-      className="bg-secondary border-border grid grid-cols-1 gap-16 rounded-2xl border p-8 md:grid-cols-2 md:gap-8 lg:gap-12">
+      className="bg-secondary border-border grid grid-cols-1 gap-16 rounded-2xl border p-2 pr-[3.25rem] md:grid-cols-2 md:gap-8 md:p-8 lg:gap-12">
       <div className="flex flex-col justify-between gap-8">
         <div>
           <h3 className="text-neutral font-heading text-3xl font-bold">{t('contact.letsTalk')}</h3>
@@ -43,6 +59,15 @@ const ContactSection = () => {
             </span>
             {t('leads.whatsappCta')}
           </a>
+          <p className="text-neutral font-light">
+            {privacyBefore}
+            <Link
+              href={privacyNoticePath(language)}
+              className="hover:text-accent whitespace-nowrap underline underline-offset-2 transition-colors duration-300">
+              {privacyLinkLabel}
+            </Link>
+            {privacyAfter}
+          </p>
         </div>
       </div>
 

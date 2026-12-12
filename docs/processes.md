@@ -21,6 +21,15 @@ Out of scope for this set:
 - A CI pipeline (no workflow files are in the repo)
 - An automated test suite (`package.json` has no `test` script)
 - Translating `AWS_SETUP.md`
+- Promoting this documentation to `main`
+
+## Documentation stays on develop
+
+This documentation set stays on `develop` only. Óscar Alemán asked that it not be promoted to `main`.
+
+PR #33 targets `develop`. `docs/bilingual-starter` was synced by merging `origin/develop` at `404491a` (2026-12-11, "Apply Modern Web Guidance to theme, menu, and carousel (#42)") into this branch. That merge keeps `develop`'s application code, configuration, and `.agents/` as they are. The documentation changes are the README pair and the files under `docs/`.
+
+`main` is the default branch (`origin/HEAD`). Its latest commit is `31b37b3` (2026-12-09, "Promote the contact page updates to production (#40)"). That message says it brings `main`'s tree in line with `develop` at `93f73fa`. `develop` has moved on since then: `2d41a88` (PR #41) and `404491a` (PR #42). The Modern Web Guidance skill is on `develop` and is not in `main`.
 
 ## Repository setup
 
@@ -40,10 +49,10 @@ pnpm lint
 
 This is the pattern the repository history shows. A written contributing policy, required reviewers, and branch-protection rules beyond the GitHub state below are TBD: to be confirmed by STDM.
 
-Checked against GitHub while writing this file:
+Checked against GitHub again while syncing this set to `develop` at `404491a`:
 
 - The default branch is `main` (`origin/HEAD` → `origin/main`).
-- `develop` exists.
+- `develop` exists. PR #33 targets `develop`. This documentation stays there and is not promoted to `main`.
 - Branch protection on `main` and on `develop` is off. Neither branch has required status checks.
 - The repository has no GitHub Actions workflows (Actions workflow list is empty, and there is no `.github/` directory).
 
@@ -53,7 +62,7 @@ Observed history:
 - A later pull request promotes an approved tree onto `main`. Commit messages call that a promotion to production. Recent promotions used a release branch cut from `main`: #32 (`cursor/release-team-nov19`), #30 (`cursor/release-security-nov19`), #28 (`cursor/release-develop-to-main-nov6-1c5d`). The message on `656029b` (#32) says it brings the staging-approved tree from `develop` (`6f34ac4`, PR #31) onto a release branch cut from `main`. PR #27 merged `develop` directly into `main`.
 - Older pull requests also merged feature branches straight into `main`, including #16 (`feature/rebranding`) and #22 (`feature/home-enhancement`).
 
-As of `656029b` on `main` (2026-11-19), `develop` at `6f34ac4` points at the same tree.
+`main` and `develop` are not the same tree. The latest promotion on `main` is `31b37b3`, which describes alignment with `develop` at `93f73fa`. `develop` is now `404491a`.
 
 There is no `CONTRIBUTING.md`.
 
@@ -68,7 +77,7 @@ CI, deployment, and automated testing do not have process files. The repository 
 ## Known follow-ups
 
 - **Hosting.** Where stdm-la.com is deployed is TBD: to be confirmed by STDM. No `amplify.yml`, `vercel.json`, `netlify.toml`, `Dockerfile`, or GitHub Actions workflow is in the repo.
-- **Node.js and pnpm releases.** TBD: to be confirmed by STDM. `package.json` has no `engines` or `packageManager` field. There is no `.nvmrc` or `.node-version`. `pnpm-lock.yaml` records `lockfileVersion` 9.0 only.
+- **Node.js and pnpm releases.** TBD: to be confirmed by STDM. On `develop` at `404491a`, `package.json` still has no `engines` or `packageManager` field. There is no `.nvmrc` or `.node-version`. `pnpm-lock.yaml` records `lockfileVersion` 9.0 only. `.agents/skills/modern-web-guidance/SKILL.md` and `skills-lock.json` do not record a Node.js version. `package.json` scripts are unchanged: `dev` (`next dev --turbopack`), `build` (`next build`), `start` (`next start`), and `lint` (`next lint`). Dependency versions in that file are unchanged: Next.js `15.5.29`, React `19.0.0`, Tailwind CSS `^4.0.6`.
 - **npm and yarn.** The previous README listed `npm` and `yarn` beside pnpm. The committed lockfile is `pnpm-lock.yaml` only. Whether npm or yarn is a supported install path is TBD: to be confirmed by STDM.
 - **Branch policy.** Required reviewers, who may merge, and whether every change must land on `develop` before `main` are TBD: to be confirmed by STDM. GitHub reports protection off on both branches.
 - **CI.** No GitHub Actions workflows are configured. Adding a pipeline is a follow-up, and it would be a code/config change outside this documentation set.

@@ -23,6 +23,15 @@ Fuera del alcance de este conjunto:
 - Un pipeline de CI (no hay archivos de workflow en el repositorio)
 - Una suite de pruebas automatizadas (`package.json` no tiene script `test`)
 - Traducir `AWS_SETUP.md`
+- Promover esta documentación a `main`
+
+## La documentación permanece en develop
+
+Este conjunto de documentación permanece solo en `develop`. Óscar Alemán pidió que no se promueva a `main`.
+
+El PR #33 apunta a `develop`. `docs/bilingual-starter` se sincronizó al fusionar `origin/develop` en `404491a` (2026-12-11, "Apply Modern Web Guidance to theme, menu, and carousel (#42)") en esta rama. Esa fusión deja el código de la aplicación, la configuración y `.agents/` como están en `develop`. Los cambios de documentación son el par de README y los archivos bajo `docs/`.
+
+`main` es la rama predeterminada (`origin/HEAD`). Su último commit es `31b37b3` (2026-12-09, "Promote the contact page updates to production (#40)"). Ese mensaje dice que alinea el árbol de `main` con `develop` en `93f73fa`. `develop` avanzó después: `2d41a88` (PR #41) y `404491a` (PR #42). El skill Modern Web Guidance está en `develop` y no está en `main`.
 
 ## Preparación del repositorio
 
@@ -42,10 +51,10 @@ pnpm lint
 
 Este es el patrón que muestra el historial del repositorio. Una política escrita de contribución, revisores obligatorios y reglas de protección de ramas más allá del estado de GitHub de abajo son TBD: to be confirmed by STDM.
 
-Comprobado en GitHub al escribir este archivo:
+Comprobado de nuevo en GitHub al sincronizar este conjunto con `develop` en `404491a`:
 
 - La rama predeterminada es `main` (`origin/HEAD` → `origin/main`).
-- Existe `develop`.
+- Existe `develop`. El PR #33 apunta a `develop`. Esta documentación permanece ahí y no se promueve a `main`.
 - La protección de rama en `main` y en `develop` está desactivada. Ninguna de las dos tiene comprobaciones de estado obligatorias.
 - El repositorio no tiene workflows de GitHub Actions (la lista de workflows de Actions está vacía y no hay directorio `.github/`).
 
@@ -55,7 +64,7 @@ Historial observado:
 - Un pull request posterior promueve un árbol aprobado hacia `main`. Los mensajes de commit llaman a eso una promoción a producción. Las promociones recientes usaron una rama de release cortada desde `main`: #32 (`cursor/release-team-nov19`), #30 (`cursor/release-security-nov19`), #28 (`cursor/release-develop-to-main-nov6-1c5d`). El mensaje de `656029b` (#32) dice que trae el árbol aprobado en staging desde `develop` (`6f34ac4`, PR #31) a una rama de release cortada desde `main`. El PR #27 fusionó `develop` directamente en `main`.
 - Pull requests más antiguos también fusionaron ramas de funcionalidad directo en `main`, entre ellos #16 (`feature/rebranding`) y #22 (`feature/home-enhancement`).
 
-Al commit `656029b` en `main` (2026-11-19), `develop` en `6f34ac4` apunta al mismo árbol.
+`main` y `develop` no son el mismo árbol. La última promoción en `main` es `31b37b3`, que describe la alineación con `develop` en `93f73fa`. `develop` está ahora en `404491a`.
 
 No hay `CONTRIBUTING.md`.
 
@@ -70,7 +79,7 @@ CI, despliegue y pruebas automatizadas no tienen archivos de proceso. El reposit
 ## Seguimientos conocidos
 
 - **Alojamiento.** Dónde se despliega stdm-la.com es TBD: to be confirmed by STDM. En el repositorio no hay `amplify.yml`, `vercel.json`, `netlify.toml`, `Dockerfile` ni un workflow de GitHub Actions.
-- **Versiones de Node.js y de pnpm.** TBD: to be confirmed by STDM. `package.json` no tiene campo `engines` ni `packageManager`. No hay `.nvmrc` ni `.node-version`. `pnpm-lock.yaml` solo registra `lockfileVersion` 9.0.
+- **Versiones de Node.js y de pnpm.** TBD: to be confirmed by STDM. En `develop` en `404491a`, `package.json` sigue sin campo `engines` ni `packageManager`. No hay `.nvmrc` ni `.node-version`. `pnpm-lock.yaml` solo registra `lockfileVersion` 9.0. `.agents/skills/modern-web-guidance/SKILL.md` y `skills-lock.json` no registran una versión de Node.js. Los scripts de `package.json` no cambiaron: `dev` (`next dev --turbopack`), `build` (`next build`), `start` (`next start`) y `lint` (`next lint`). Las versiones de dependencias en ese archivo no cambiaron: Next.js `15.5.29`, React `19.0.0`, Tailwind CSS `^4.0.6`.
 - **npm y yarn.** El README anterior listaba `npm` y `yarn` junto a pnpm. El lockfile en el repositorio es solo `pnpm-lock.yaml`. Si npm o yarn es una vía de instalación soportada es TBD: to be confirmed by STDM.
 - **Política de ramas.** Los revisores obligatorios, quién puede fusionar y si todo cambio debe llegar a `develop` antes de `main` son TBD: to be confirmed by STDM. GitHub informa la protección desactivada en ambas ramas.
 - **CI.** No hay workflows de GitHub Actions configurados. Añadir un pipeline es un seguimiento, y sería un cambio de código o de configuración fuera de este conjunto de documentación.

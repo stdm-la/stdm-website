@@ -62,7 +62,7 @@ const ContactForm = () => {
   }, [])
 
   return (
-    <>
+    <div className="min-w-0">
       {(interest || source) && (
         <div className="border-border bg-primary mb-4 rounded-xl border px-4 py-3 text-sm">
           <p className="text-primary-content">
@@ -80,14 +80,18 @@ const ContactForm = () => {
         src={`https://js.hsforms.net/forms/embed/${formConfig.portalId}.js`}
         strategy="afterInteractive"
       />
-      <div
-        key={`${language}-${formConfig.formId}`}
-        className="hs-form-frame w-full"
-        data-region={formConfig.region}
-        data-form-id={formConfig.formId}
-        data-portal-id={formConfig.portalId}
-      />
-    </>
+      {/* HubSpot draws the form in a cross-origin iframe with navy labels.
+          A light surface behind that iframe is the contrast we can control. */}
+      <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] px-1 py-2 md:p-5">
+        <div
+          key={`${language}-${formConfig.formId}`}
+          className="hs-form-frame w-full"
+          data-region={formConfig.region}
+          data-form-id={formConfig.formId}
+          data-portal-id={formConfig.portalId}
+        />
+      </div>
+    </div>
   )
 }
 

@@ -1,42 +1,46 @@
 'use client'
 
+import { useTranslation } from '@/hooks/useTranslation'
 import { MoonIcon, SunIcon } from '@/utils/icons'
 import { useEffect, useState } from 'react'
 
+type ThemeName = 'light' | 'dark'
+
+const THEME_STORAGE_KEY = 'theme'
+
+function applyTheme(next: ThemeName) {
+  document.documentElement.setAttribute('data-theme', next)
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', next)
+}
+
 const ThemeMenu = () => {
-  const [theme, setTheme] = useState('dark')
+  const { t } = useTranslation()
+  const [theme, setTheme] = useState<ThemeName>('dark')
 
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('theme')
-      const initialTheme = stored ?? 'dark'
-      setTheme(initialTheme)
-      document.documentElement.setAttribute('data-theme', initialTheme)
-    }
+    const stored = localStorage.getItem(THEME_STORAGE_KEY)
+    const initialTheme: ThemeName = stored === 'light' ? 'light' : 'dark'
+    setTheme(initialTheme)
+    applyTheme(initialTheme)
   }, [])
 
   const toggleTheme = () => {
-    if (typeof window !== 'undefined') {
-      const nextTheme = theme === 'dark' ? 'light' : 'dark'
-      setTheme(nextTheme)
-      localStorage.setItem('theme', nextTheme)
-      document.documentElement.setAttribute('data-theme', nextTheme)
-    }
+    const nextTheme: ThemeName = theme === 'dark' ? 'light' : 'dark'
+    setTheme(nextTheme)
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme)
+    applyTheme(nextTheme)
   }
 
   return (
-    <div className="fixed right-6 bottom-4 z-50 md:right-11 md:bottom-11">
-      <button
-        onClick={toggleTheme}
-        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-        className="bg-secondary border-border text-primary-content hover:shadow-brand-glow flex items-center justify-center rounded-full border p-3 transition-all duration-200 md:p-4">
-        {theme === 'dark' ? (
-          <SunIcon className="h-5 w-5 md:h-6 md:w-6" />
-        ) : (
-          <MoonIcon className="h-5 w-5 md:h-6 md:w-6" />
-        )}
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={theme === 'dark' ? t('theme.switchToLight') : t('theme.switchToDark')}
+      className="bg-secondary border-border text-primary-content hover:shadow-brand-glow pointer-events-auto flex size-11 items-center justify-center rounded-full border shadow-lg transition-all duration-200"
+    >
+      <SunIcon className="theme-light:hidden size-5" />
+      <MoonIcon className="theme-light:block hidden size-5" />
+    </button>
   )
 }
 

@@ -4,25 +4,27 @@ Spanish mirror: [README.es.md](README.es.md).
 
 Public website for [STDM](https://stdm-la.com) (SIS Technologies Digital Marketing S.R.L., Costa Rica). The site presents STDM's three verticals: IT, Digital Marketing, and Technical Support.
 
-Process index: [docs/processes.md](docs/processes.md).
+Process index: [docs/processes.md](docs/processes.md). This documentation set stays on `develop` and is not promoted to `main`.
 
 ## What this repository is
 
 This is the source for the STDM marketing site (`package.json` name: `agency-portfolio`). It is a Next.js App Router application under `src/app`, with English and Spanish UI copy and bilingual project and testimonial content.
 
-Routes in `src/app` include:
+Routes in `src/app` on `develop` include:
 
 - `/` — home
 - `/technology` — IT (`technology` business unit in `src/appData/services.ts`)
 - `/digital` — Digital Marketing (`digital`)
 - `/equipment` and `/equipment/[category]` — Technical Support (`equipment`)
 - `/solutions/[slug]`, `/projects`, `/industries`, `/about`, `/contact`
+- `/privacy` — privacy notice in English
+- `/privacidad` — privacy notice in Spanish
 
 The contact page embeds HubSpot forms from `src/components/Contact/ContactForm.tsx`. There is no `src/app/api` route in the current tree. The default UI language is Spanish unless the visitor has chosen English (`src/lib/translations.ts`).
 
 ## Stack
 
-From `package.json` and the config files next to it:
+From `package.json` and the config files next to it on `develop` at `404491a`:
 
 | Piece | What the repo pins |
 | --- | --- |
@@ -34,11 +36,15 @@ From `package.json` and the config files next to it:
 | Format | Prettier `^3.5.1` with `prettier-plugin-tailwindcss` (`.prettierrc`) |
 | Package manager | pnpm, lockfile `pnpm-lock.yaml` (`lockfileVersion` 9.0) |
 
-`package.json` does not set `engines` or `packageManager`. The Node.js version and the pnpm release are TBD: to be confirmed by STDM.
+`package.json` does not set `engines` or `packageManager`. The Node.js version and the pnpm release are TBD: to be confirmed by STDM. The Modern Web Guidance skill below does not record a Node.js version either.
 
 ## Status
 
-Active. Git history on `main` runs from the initial commit `7b53e51` (2024-12-04) through `656029b` (2026-11-19), "Promote the team roster update to production (#32)". `origin/HEAD` is `main`. `develop` exists; at that promotion its commit `6f34ac4` pointed at the same tree as `main`. Release commits describe merges into `main` as promotions to production.
+Active. `origin/HEAD` is `main`. The latest commit on `main` is `31b37b3` (2026-12-09), "Promote the contact page updates to production (#40)". That message says it brings `main`'s tree in line with `develop` at `93f73fa`.
+
+`develop` has since moved to `404491a` (2026-12-11), "Apply Modern Web Guidance to theme, menu, and carousel (#42)". The Modern Web Guidance skill (`.agents/skills/modern-web-guidance/`, `skills-lock.json`) is on `develop` and is not in `main`. Release commits that merge into `main` describe those merges as promotions to production.
+
+This documentation set is synced to `develop` in PR #33 and stays on `develop`. It is not promoted to `main`. See [docs/processes.md](docs/processes.md#documentation-stays-on-develop).
 
 Where the site is hosted is TBD: to be confirmed by STDM. This repository has no deploy config (no `amplify.yml`, `vercel.json`, `netlify.toml`, `Dockerfile`, or `.github` workflows).
 
@@ -71,10 +77,20 @@ Create a `.env.local` in the repository root when you need to override these. `.
 
 | Variable | Read in | When unset |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | `src/lib/getPageMetadata.ts`, `src/lib/schema.ts`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/equipment/[category]/page.tsx`, `src/app/solutions/[slug]/page.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` | Most of those files fall back to `https://stdm-la.com`. `robots.ts` and `sitemap.ts` read the variable with no fallback in source. |
+| `NEXT_PUBLIC_SITE_URL` | `src/lib/getPageMetadata.ts`, `src/lib/schema.ts`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/equipment/[category]/page.tsx`, `src/app/solutions/[slug]/page.tsx`, `src/app/privacy/page.tsx`, `src/app/privacidad/page.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` | Most of those files fall back to `https://stdm-la.com`. `robots.ts` and `sitemap.ts` read the variable with no fallback in source. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `src/lib/leads.ts` | Falls back to the number hardcoded in that file. |
 
 `CONTACT_FORM_RECIPIENT_EMAIL`, `CONTACT_FORM_FROM_EMAIL`, and `AWS_REGION` appear in the previous README and in `AWS_SETUP.md`. Current `src/` does not read those names. See [Known follow-ups](docs/processes.md#known-follow-ups).
+
+## Agent skills
+
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) is installed for coding agents at `.agents/skills/modern-web-guidance/`. `skills-lock.json` records the installed revision (source `GoogleChrome/modern-web-guidance`, commit `583b65a74d801452949eee62242c1e432b804b1e`). Refresh it from the repository root:
+
+```bash
+npx modern-web-guidance@latest install -y --telemetry=false
+```
+
+That command is not a `package.json` script. The skill files do not record a Node.js version.
 
 ## Layout
 
@@ -83,7 +99,10 @@ Create a `.env.local` in the repository root when you need to override these. `.
 - `src/appData/` — business-unit keys and related site data
 - `src/locales/` — `en.json`, `es.json`, `en-sprint4.json`, `es-sprint4.json` (merged in `src/lib/translations.ts`)
 - `content/en/` and `content/es/` — project and testimonial JSON, loaded by `src/services/index.ts`
+- `src/content/privacy/` — privacy-notice copy for `/privacy` and `/privacidad`
 - `public/` — static files
+- `.agents/skills/modern-web-guidance/` — installed agent skill
+- `skills-lock.json` — installed skill revision
 - `AWS_SETUP.md` — existing English guide for an AWS SES contact path; see follow-ups
 - `LICENSE` — GNU General Public License v3 text. `package.json` has `"private": true` and no `license` field.
 
