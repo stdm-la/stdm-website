@@ -1,4 +1,8 @@
 {
+  "theme": {
+    "switchToLight": "Cambiar a tema claro",
+    "switchToDark": "Cambiar a tema oscuro"
+  },
   "nav": {
     "services": {
       "label": "Servicios"
@@ -10,6 +14,8 @@
     "projects": "Proyectos",
     "about": "Nosotros",
     "contact": "Contacto",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
     "languages": {
       "en": "Cambiar a inglés",
       "es": "Cambiar a español"
@@ -33,7 +39,9 @@
     },
     "carousel": {
       "previous": "Diapositiva anterior",
-      "next": "Diapositiva siguiente"
+      "next": "Diapositiva siguiente",
+      "pause": "Pausar diapositivas",
+      "play": "Reproducir diapositivas"
     }
   },
   "contact": {
