@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { businessUnitRoutes } from '@/appData/services'
 import { useTranslation } from '@/hooks/useTranslation'
 import useOutsideClick from '@/hooks/useOutsideClick'
@@ -16,6 +16,8 @@ const Navbar = () => {
   const [compact, setCompact] = useState(false)
   const pathname = usePathname()
   const { t } = useTranslation()
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const menuRef = useRef<HTMLUListElement>(null)
 
   const serviceItems = [
     { label: t('nav.technology'), href: businessUnitRoutes.technology },
@@ -45,6 +47,54 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 768px)')
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsVisible(false)
+    }
+    desktop.addEventListener('change', closeOnDesktop)
+    return () => desktop.removeEventListener('change', closeOnDesktop)
+  }, [])
+
+  useEffect(() => {
+    if (!isVisible) return
+    const toggle = toggleRef.current
+    const menu = menuRef.current
+    if (!toggle || !menu) return
+
+    const focusable = () =>
+      [toggle, ...menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter(
+        (el) => el === toggle || el.offsetParent !== null,
+      )
+
+    focusable()[1]?.focus()
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setIsVisible(false)
+        setServicesOpen(false)
+        toggle.focus()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const items = focusable()
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (!first || !last) return
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [isVisible])
+
   const isActive = (href: string) =>
     href.startsWith('/#') ? pathname === '/' && false : pathname === href
 
@@ -57,7 +107,8 @@ const Navbar = () => {
     <nav
       className={`bg-primary/95 border-border relative z-[1000] border-b backdrop-blur-md transition-[height] duration-300 ${
         compact ? 'h-16' : 'h-24 md:h-28'
-      }`}>
+      }`}
+    >
       <div className="mx-auto flex h-full w-dvw max-w-[1200px] items-center justify-between gap-4 px-4 py-1">
         <Link href="/" className="shrink-0 cursor-pointer">
           <Logo
@@ -67,8 +118,15 @@ const Navbar = () => {
           />
         </Link>
 
-        <div className="md:hidden shrink-0">
-          <button onClick={toggleMenu} aria-label={isVisible ? 'Close menu' : 'Open menu'}>
+        <div className="shrink-0 md:hidden">
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={toggleMenu}
+            aria-expanded={isVisible}
+            aria-controls="mobile-navigation"
+            aria-label={isVisible ? t('nav.closeMenu') : t('nav.openMenu')}
+          >
             {isVisible ? (
               <CloseIcon className="text-primary-content size-6" />
             ) : (
@@ -78,13 +136,17 @@ const Navbar = () => {
         </div>
 
         <ul
-          className={`${isVisible ? 'flex' : 'hidden'} animate-fade-in bg-primary absolute top-full left-0 z-10 h-dvh w-dvw flex-col overflow-y-auto md:static md:top-0 md:flex md:h-full md:w-auto md:flex-1 md:flex-row md:items-center md:justify-end md:overflow-visible md:gap-1 lg:gap-2`}>
+          id="mobile-navigation"
+          ref={menuRef}
+          className={`${isVisible ? 'flex' : 'hidden'} animate-fade-in bg-primary absolute top-full left-0 z-10 h-dvh w-dvw flex-col overflow-y-auto md:static md:top-0 md:flex md:h-full md:w-auto md:flex-1 md:flex-row md:items-center md:justify-end md:gap-1 md:overflow-visible lg:gap-2`}
+        >
           {/* Mobile: flat service links */}
           {serviceItems.map(({ label, href }) => (
             <li
               key={href}
               onClick={toggleMenu}
-              className="flex items-center border-b px-4 text-2xl md:hidden">
+              className="flex items-center border-b px-4 text-2xl md:hidden"
+            >
               <Link href={href} className={`${linkClass(href)} w-full py-7`}>
                 {label}
               </Link>
@@ -99,7 +161,8 @@ const Navbar = () => {
                 className={`${linkClass('')} flex items-center gap-1 px-2 py-0 text-sm lg:px-3 lg:text-base`}
                 onClick={() => setServicesOpen(!servicesOpen)}
                 aria-expanded={servicesOpen}
-                aria-haspopup="true">
+                aria-haspopup="true"
+              >
                 {t('nav.services.label')}
                 <ChevronRightIcon
                   className={`size-4 shrink-0 transition-transform ${servicesOpen ? 'rotate-90' : ''}`}
@@ -112,7 +175,8 @@ const Navbar = () => {
                       <Link
                         href={href}
                         onClick={() => setServicesOpen(false)}
-                        className={`${linkClass(href)} block rounded-md px-3 py-2 text-sm`}>
+                        className={`${linkClass(href)} block rounded-md px-3 py-2 text-sm`}
+                      >
                         {label}
                       </Link>
                     </li>
@@ -126,10 +190,12 @@ const Navbar = () => {
             <li
               key={href}
               onClick={toggleMenu}
-              className="flex items-center border-b px-4 text-2xl md:border-0 md:px-0 md:text-sm lg:text-base">
+              className="flex items-center border-b px-4 text-2xl md:border-0 md:px-0 md:text-sm lg:text-base"
+            >
               <Link
                 href={href}
-                className={`${linkClass(href)} w-full py-7 md:px-2 md:py-0 lg:px-3`}>
+                className={`${linkClass(href)} w-full py-7 md:px-2 md:py-0 lg:px-3`}
+              >
                 {label}
               </Link>
             </li>
