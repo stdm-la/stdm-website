@@ -4,9 +4,11 @@ Sitio público de marketing de STDM (`stdm-la/stdm-website`). Next.js 15 (App Ro
 
 El texto en inglés de [`AGENT.md`](AGENT.md) es la fuente de verdad. Este archivo es su espejo en español.
 
+Lee [docs/constitution.md](docs/constitution.md) (espejo: [docs/constitution.es.md](docs/constitution.es.md)) antes de cambiar el sitio, la documentación o CI. El trabajo sigue SDD bilingüe completo: [docs/processes/sdd.md](docs/processes/sdd.md) (espejo: [docs/processes/sdd.es.md](docs/processes/sdd.es.md)) y [`.cursor/skills/stdm-sdd/SKILL.md`](.cursor/skills/stdm-sdd/SKILL.md). Las specs viven bajo `specs/` (`_templates/`, `active/`, `archive/`).
+
 ## Ramas
 
-Lee [`.cursor/skills/stdm-branching-strategy/SKILL.md`](.cursor/skills/stdm-branching-strategy/SKILL.md) antes de crear una rama, abrir o revisar un pull request, nombrar una rama o un commit, planear un release o un hotfix, o empezar a trabajar en este repositorio.
+Lee [`.cursor/skills/stdm-branching-strategy/SKILL.md`](.cursor/skills/stdm-branching-strategy/SKILL.md) y [`.cursor/skills/stdm-sdd/SKILL.md`](.cursor/skills/stdm-sdd/SKILL.md) antes de crear una rama, abrir o revisar un pull request, nombrar una rama o un commit, planear un release o un hotfix, o empezar a trabajar en este repositorio.
 
 El estándar aprobado de STDM (v1, 12 de diciembre de 2026) es desarrollo basado en tronco con ramas de vida corta sobre `main`. **`stdm-website` está en una transición por fases y es la excepción temporal:** el trabajo de features apunta a `develop` (staging) hasta que CI, los entornos de preview y la deriva entre ramas estén resueltos. La documentación interna — incluido este archivo y `.cursor/skills/` — permanece solo en `develop` y no se promueve a `main`.
 
@@ -19,7 +21,7 @@ Mientras dure esa excepción:
 
 ## Documentación
 
-El inglés es la fuente de verdad. Cuando agregues o cambies documentación, añade un espejo en español como `<nombre>.es.md` junto al original.
+El inglés es la fuente de verdad. Cuando agregues o cambies documentación, añade un espejo en español como `<nombre>.es.md` junto al original. La misma regla aplica a cada artefacto SDD bajo `docs/` y `specs/`.
 
 El sitio es bilingüe. El español es el idioma por defecto, salvo que la persona haya elegido inglés (`src/lib/translations.ts`). Mantén estos pares sincronizados cuando cambie el copy:
 
@@ -29,6 +31,8 @@ El sitio es bilingüe. El español es el idioma por defecto, salvo que la person
 
 ## Mapa del repositorio
 
+- `docs/constitution.md` — reglas no negociables del sitio y del proceso. `docs/processes/sdd.md` — ciclo de vida de SDD completo y reglas de la puerta de CI.
+- `specs/` — plantillas SDD, specs activas y specs archivadas. Cada carpeta de spec tiene archivos bilingües `spec`, `plan` y `tasks`.
 - `src/app/` — páginas del App Router: inicio, about, contact, digital, equipment, industries, projects, solutions, technology, privacy y privacidad. `next.config.ts` limita las páginas a JS/TS, así que el markdown del repositorio no entra al bundle de producción.
 - `src/components/` — UI, incluidos navbar, footer, cookies y controles flotantes.
 - `content/` — JSON de proyectos y testimonios. `public/` — estáticos. `@/*` apunta a `src/*`.
@@ -37,7 +41,7 @@ El sitio es bilingüe. El español es el idioma por defecto, salvo que la person
 
 ## Verificación
 
-`package.json` define `dev`, `build`, `start` y `lint`. No hay script `test` ni script `typecheck`. Comprueba tipos con `tsc --noEmit` (`noEmit` ya está en `tsconfig.json`).
+`package.json` define `dev`, `build`, `start` y `lint`. No hay script `test` ni script `typecheck`. Comprueba tipos con `tsc --noEmit` (`noEmit` ya está en `tsconfig.json`). GitHub Actions ejecuta estas comprobaciones en `develop` (`.github/workflows/ci.yml`) y exige SDD en los pull requests (`.github/workflows/sdd-gate.yml`). Nunca envíes leads de prueba a HubSpot durante la verificación.
 
 ```bash
 pnpm install

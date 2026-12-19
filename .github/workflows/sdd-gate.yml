@@ -1,0 +1,32 @@
+name: SDD Gate
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  sdd-gate:
+    name: SDD Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect changed files for main-base enforcement
+        if: github.base_ref == 'main'
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > changed-files.txt
+          echo "Changed files:"
+          cat changed-files.txt
+
+      - name: Run SDD Gate
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          CHANGED_FILES_FILE: changed-files.txt
+        run: bash .github/scripts/sdd-gate.sh

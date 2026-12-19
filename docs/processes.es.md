@@ -15,12 +15,13 @@ Este conjunto cubre lo que se ve en el repositorio: scripts, configuración, his
 Dentro del alcance:
 
 - Instalación local, ejecución y lint
+- Desarrollo dirigido por especificación bilingüe completo ([sdd.es.md](processes/sdd.es.md))
 - El patrón de ramas y pull requests que muestran el historial de git y las ramas de GitHub
+- CI de GitHub Actions y SDD Gate en `develop`
 
 Fuera del alcance de este conjunto:
 
 - Pasos de alojamiento y despliegue (no hay configuración de despliegue en el repositorio)
-- Un pipeline de CI (no hay archivos de workflow en el repositorio)
 - Una suite de pruebas automatizadas (`package.json` no tiene script `test`)
 - Traducir `AWS_SETUP.md`
 - Promover esta documentación a `main`
@@ -56,7 +57,7 @@ Comprobado de nuevo en GitHub al sincronizar este conjunto con `develop` en `404
 - La rama predeterminada es `main` (`origin/HEAD` → `origin/main`).
 - Existe `develop`. El PR #33 apunta a `develop`. Esta documentación permanece ahí y no se promueve a `main`.
 - La protección de rama en `main` y en `develop` está desactivada. Ninguna de las dos tiene comprobaciones de estado obligatorias.
-- El repositorio no tiene workflows de GitHub Actions (la lista de workflows de Actions está vacía y no hay directorio `.github/`).
+- Los workflows de GitHub Actions viven en `.github/workflows/`: `ci.yml` (lint, typecheck y build en `develop`) y `sdd-gate.yml` (comprobaciones estrictas de SDD en pull requests).
 
 Historial observado:
 
@@ -73,8 +74,9 @@ No hay `CONTRIBUTING.md`.
 | Proceso | Inglés | Espejo en español |
 | --- | --- | --- |
 | Puesta en marcha local: instalación, variables de entorno, servidor de desarrollo, build de producción, lint | [local-setup.md](processes/local-setup.md) | [local-setup.es.md](processes/local-setup.es.md) |
+| SDD bilingüe completo: constitución, spec, plan, tareas, PR, archivo | [sdd.md](processes/sdd.md) | [sdd.es.md](processes/sdd.es.md) |
 
-CI, despliegue y pruebas automatizadas no tienen archivos de proceso. El repositorio no contiene la configuración que esos procesos describirían. Vea los seguimientos de abajo.
+El despliegue y las pruebas automatizadas de producto siguen sin archivos de proceso. Vea los seguimientos de abajo.
 
 ## Seguimientos conocidos
 
@@ -82,7 +84,7 @@ CI, despliegue y pruebas automatizadas no tienen archivos de proceso. El reposit
 - **Versiones de Node.js y de pnpm.** TBD: to be confirmed by STDM. En `develop` en `404491a`, `package.json` sigue sin campo `engines` ni `packageManager`. No hay `.nvmrc` ni `.node-version`. `pnpm-lock.yaml` solo registra `lockfileVersion` 9.0. `.agents/skills/modern-web-guidance/SKILL.md` y `skills-lock.json` no registran una versión de Node.js. Los scripts de `package.json` no cambiaron: `dev` (`next dev --turbopack`), `build` (`next build`), `start` (`next start`) y `lint` (`next lint`). Las versiones de dependencias en ese archivo no cambiaron: Next.js `15.5.29`, React `19.0.0`, Tailwind CSS `^4.0.6`.
 - **npm y yarn.** El README anterior listaba `npm` y `yarn` junto a pnpm. El lockfile en el repositorio es solo `pnpm-lock.yaml`. Si npm o yarn es una vía de instalación soportada es TBD: to be confirmed by STDM.
 - **Política de ramas.** Los revisores obligatorios, quién puede fusionar y si todo cambio debe llegar a `develop` antes de `main` son TBD: to be confirmed by STDM. GitHub informa la protección desactivada en ambas ramas.
-- **CI.** No hay workflows de GitHub Actions configurados. Añadir un pipeline es un seguimiento, y sería un cambio de código o de configuración fuera de este conjunto de documentación.
+- **CI.** `.github/workflows/ci.yml` ejecuta lint, typecheck y build en pull requests y pushes a `develop`. `.github/workflows/sdd-gate.yml` exige SDD completo en los pull requests.
 - **Pruebas.** No hay ejecutor de pruebas ni archivos de prueba. `pnpm lint` (`next lint`) es el único script de verificación.
 - **`AWS_SETUP.md`.** Solo en inglés. Documenta AWS SES y variables de entorno de AWS Amplify para una API de formulario de contacto. Esa API y la dependencia `@aws-sdk/client-ses` se eliminaron en el PR #15 (`906397e`, "Remove contact form API and related dependencies"). La interfaz de contacto actual es el embed de HubSpot en `src/components/Contact/ContactForm.tsx`. Si hay que actualizar, retirar o traducir `AWS_SETUP.md` es TBD: to be confirmed by STDM. Este pull request no edita ese archivo.
 - **Documentos solo en español.** No se encontró ninguno. Los documentos que ya existían (`README.md` y `AWS_SETUP.md`) están en inglés. `AWS_SETUP.md` no recibió un espejo en español en este pull request.

@@ -13,12 +13,13 @@ This set covers what is visible in the repository: scripts, config, git history,
 In scope:
 
 - Local install, run, and lint
+- Full Bilingual Spec-Driven Development ([sdd.md](processes/sdd.md))
 - The branch and pull-request pattern the git history and GitHub branches show
+- GitHub Actions CI and the SDD Gate on `develop`
 
 Out of scope for this set:
 
 - Hosting and deployment steps (no deploy config is in the repo)
-- A CI pipeline (no workflow files are in the repo)
 - An automated test suite (`package.json` has no `test` script)
 - Translating `AWS_SETUP.md`
 - Promoting this documentation to `main`
@@ -54,7 +55,7 @@ Checked against GitHub again while syncing this set to `develop` at `404491a`:
 - The default branch is `main` (`origin/HEAD` → `origin/main`).
 - `develop` exists. PR #33 targets `develop`. This documentation stays there and is not promoted to `main`.
 - Branch protection on `main` and on `develop` is off. Neither branch has required status checks.
-- The repository has no GitHub Actions workflows (Actions workflow list is empty, and there is no `.github/` directory).
+- GitHub Actions workflows live in `.github/workflows/`: `ci.yml` (lint, typecheck, build on `develop`) and `sdd-gate.yml` (strict SDD checks on pull requests).
 
 Observed history:
 
@@ -71,8 +72,9 @@ There is no `CONTRIBUTING.md`.
 | Process | English | Spanish mirror |
 | --- | --- | --- |
 | Local setup: install, environment variables, dev server, production build, lint | [local-setup.md](processes/local-setup.md) | [local-setup.es.md](processes/local-setup.es.md) |
+| Full Bilingual SDD: constitution, spec, plan, tasks, PR, archive | [sdd.md](processes/sdd.md) | [sdd.es.md](processes/sdd.es.md) |
 
-CI, deployment, and automated testing do not have process files. The repository does not contain the config those processes would describe. See the follow-ups below.
+Deployment and automated product tests still do not have process files. See the follow-ups below.
 
 ## Known follow-ups
 
@@ -80,7 +82,7 @@ CI, deployment, and automated testing do not have process files. The repository 
 - **Node.js and pnpm releases.** TBD: to be confirmed by STDM. On `develop` at `404491a`, `package.json` still has no `engines` or `packageManager` field. There is no `.nvmrc` or `.node-version`. `pnpm-lock.yaml` records `lockfileVersion` 9.0 only. `.agents/skills/modern-web-guidance/SKILL.md` and `skills-lock.json` do not record a Node.js version. `package.json` scripts are unchanged: `dev` (`next dev --turbopack`), `build` (`next build`), `start` (`next start`), and `lint` (`next lint`). Dependency versions in that file are unchanged: Next.js `15.5.29`, React `19.0.0`, Tailwind CSS `^4.0.6`.
 - **npm and yarn.** The previous README listed `npm` and `yarn` beside pnpm. The committed lockfile is `pnpm-lock.yaml` only. Whether npm or yarn is a supported install path is TBD: to be confirmed by STDM.
 - **Branch policy.** Required reviewers, who may merge, and whether every change must land on `develop` before `main` are TBD: to be confirmed by STDM. GitHub reports protection off on both branches.
-- **CI.** No GitHub Actions workflows are configured. Adding a pipeline is a follow-up, and it would be a code/config change outside this documentation set.
+- **CI.** `.github/workflows/ci.yml` runs lint, typecheck, and build on pull requests and pushes to `develop`. `.github/workflows/sdd-gate.yml` enforces Full SDD on pull requests.
 - **Tests.** No test runner and no test files. `pnpm lint` (`next lint`) is the only check script.
 - **`AWS_SETUP.md`.** English-only. It documents AWS SES and AWS Amplify environment variables for a contact-form API. That API and the `@aws-sdk/client-ses` dependency were removed in PR #15 (`906397e`, "Remove contact form API and related dependencies"). The current contact UI is the HubSpot embed in `src/components/Contact/ContactForm.tsx`. Whether to update, retire, or translate `AWS_SETUP.md` is TBD: to be confirmed by STDM. This pull request does not edit that file.
 - **Spanish-only docs.** None found. The docs that already existed (`README.md` and `AWS_SETUP.md`) are English. `AWS_SETUP.md` was not given a Spanish mirror in this pull request.
