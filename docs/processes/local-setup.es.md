@@ -32,6 +32,7 @@ El repositorio no incluye un archivo de entorno. Para sustituir los valores de a
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `src/lib/getPageMetadata.ts`, `src/lib/schema.ts`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/equipment/[category]/page.tsx`, `src/app/solutions/[slug]/page.tsx`, `src/app/privacy/page.tsx`, `src/app/privacidad/page.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` | La mayoría de esos archivos usa `https://stdm-la.com` como respaldo. `src/app/robots.ts` y `src/app/sitemap.ts` leen la variable sin respaldo en el código. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `src/lib/leads.ts` | Usa el número escrito en ese archivo. |
+| `NEXT_PUBLIC_GTM_ID` | `src/lib/gtm.ts` | Google Tag Manager permanece apagado. Defina un ID de contenedor `GTM-` más letras mayúsculas o dígitos solo cuando GTM deba cargarse. Si falta, está vacío o no es válido, no se renderiza ningún snippet. Next.js inserta esta variable pública en tiempo de build, así que un cambio exige recompilar. No active un ID real hasta actualizar el aviso de privacidad publicado. |
 
 Ejemplo de `.env.local` para un servidor de desarrollo local en el puerto predeterminado de Next.js:
 
@@ -39,7 +40,7 @@ Ejemplo de `.env.local` para un servidor de desarrollo local en el puerto predet
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-Añada `NEXT_PUBLIC_WHATSAPP_NUMBER` solo cuando deba sustituirse el respaldo escrito en `src/lib/leads.ts`. El `src/` actual no lee `CONTACT_FORM_RECIPIENT_EMAIL`, `CONTACT_FORM_FROM_EMAIL` ni `AWS_REGION`.
+Añada `NEXT_PUBLIC_WHATSAPP_NUMBER` solo cuando deba sustituirse el respaldo escrito en `src/lib/leads.ts`. Deje `NEXT_PUBLIC_GTM_ID` sin definir salvo que deba cargarse un ID real de contenedor GTM. El `src/` actual no lee `CONTACT_FORM_RECIPIENT_EMAIL`, `CONTACT_FORM_FROM_EMAIL` ni `AWS_REGION`.
 
 ## Ejecutar el servidor de desarrollo
 

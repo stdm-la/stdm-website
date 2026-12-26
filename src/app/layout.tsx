@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import './globals.css'
 
+import {
+  GoogleTagManagerHead,
+  GoogleTagManagerNoscript,
+} from '@/components/Analytics/GoogleTagManager'
 import Footer from '@/components/Footer/Footer'
 import Navbar from '@/components/Navbar/Navbar'
 import JsonLd from '@/components/SEO/JsonLd'
@@ -8,6 +12,7 @@ import FloatingControls from '@/components/UI/FloatingControls'
 import CookieNotice from '@/components/Cookies/CookieNotice'
 import { LanguageProvider } from '@/contexts/LanguageContext'
 import { getRootMetadata, getServerLanguage, hasAcceptedCookieNotice } from '@/lib/getPageMetadata'
+import { getGtmContainerId } from '@/lib/gtm'
 import { buildOrganizationSchema, buildWebSiteSchema } from '@/lib/schema'
 import { Montserrat, Open_Sans } from 'next/font/google'
 
@@ -39,17 +44,20 @@ export default async function RootLayout({
     getServerLanguage(),
     hasAcceptedCookieNotice(),
   ])
+  const gtmContainerId = getGtmContainerId()
 
   return (
     <html lang={lang} data-theme="dark" suppressHydrationWarning>
       <head>
         <meta name="color-scheme" content="dark" suppressHydrationWarning />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {gtmContainerId ? <GoogleTagManagerHead containerId={gtmContainerId} /> : null}
       </head>
       <body
         className={`${montserrat.variable} ${openSans.variable} font-body antialiased`}
         suppressHydrationWarning
       >
+        {gtmContainerId ? <GoogleTagManagerNoscript containerId={gtmContainerId} /> : null}
         <JsonLd
           data={[
             { '@context': 'https://schema.org', ...buildOrganizationSchema() },
