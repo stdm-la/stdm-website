@@ -22,5 +22,5 @@ Work top to bottom. Check a box only when the task is done.
 - [x] Confirm accessibility for any UI change
 - [x] Run `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build`
 - [x] Rebuild with unset, valid, empty, and invalid `NEXT_PUBLIC_GTM_ID` and inspect HTML
-- [ ] Open the pull request against `main` as the task required, with a link to `spec.md`
+- [x] Open the pull request against `main` as the task required, with a link to `spec.md`
 - [ ] After acceptance, move this folder to `specs/archive/prepare-gtm/`

@@ -24,5 +24,5 @@ Trabaja de arriba abajo. Marca una casilla solo cuando la tarea esté hecha.
 - [x] Confirmar accesibilidad en cualquier cambio de UI
 - [x] Ejecutar `pnpm lint`, `pnpm exec tsc --noEmit` y `pnpm build`
 - [x] Recompilar con `NEXT_PUBLIC_GTM_ID` sin definir, válido, vacío e inválido e inspeccionar el HTML
-- [ ] Abrir el pull request contra `main` como pidió la tarea, con un enlace a `spec.md`
+- [x] Abrir el pull request contra `main` como pidió la tarea, con un enlace a `spec.md`
 - [ ] Tras la aceptación, mover esta carpeta a `specs/archive/prepare-gtm/`
