@@ -79,6 +79,7 @@ Cree un `.env.local` en la raíz del repositorio cuando necesite sustituir estos
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `src/lib/getPageMetadata.ts`, `src/lib/schema.ts`, `src/app/about/page.tsx`, `src/app/contact/page.tsx`, `src/app/equipment/[category]/page.tsx`, `src/app/solutions/[slug]/page.tsx`, `src/app/privacy/page.tsx`, `src/app/privacidad/page.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` | La mayoría de esos archivos usa `https://stdm-la.com` como respaldo. `robots.ts` y `sitemap.ts` leen la variable sin respaldo en el código. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `src/lib/leads.ts` | Usa el número escrito en ese archivo. |
+| `NEXT_PUBLIC_GTM_ID` | `src/lib/gtm.ts` | Google Tag Manager permanece apagado. El valor debe ser un ID de contenedor `GTM-` más letras mayúsculas o dígitos. Si falta, está vacío o no es válido, no se renderiza ni el script del head ni el iframe noscript. Next.js inserta esta variable pública en tiempo de build. |
 
 `CONTACT_FORM_RECIPIENT_EMAIL`, `CONTACT_FORM_FROM_EMAIL` y `AWS_REGION` aparecen en el README anterior y en `AWS_SETUP.md`. El `src/` actual no lee esos nombres. Vea [Seguimientos conocidos](docs/processes.es.md#seguimientos-conocidos).
 
